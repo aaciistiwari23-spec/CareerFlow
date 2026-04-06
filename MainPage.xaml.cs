@@ -9,7 +9,7 @@ public partial class MainPage : ContentPage
 
     private async void BtnJobSearch_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(JobSearchPage));
+        await Shell.Current.GoToAsync("//JobSearchPage");
     }
 
     private async void BtnSavedJobs_Clicked(object sender, EventArgs e)
