@@ -1,10 +1,15 @@
-﻿namespace CareerFlow
+﻿using CareerFlow.Data;
+
+namespace CareerFlow
 {
     public partial class App : Application
     {
-        public App()
+        public static IJobApplicationRepository JobApplicationRepo { get; private set; } = default!;
+
+        public App(IJobApplicationRepository jobApplicationRepository)
         {
             InitializeComponent();
+            JobApplicationRepo = jobApplicationRepository;
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

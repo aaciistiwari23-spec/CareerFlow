@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CareerFlow.ManualJobEntryPage"
+             Title="Manual Job Entry">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Manual Job Entry"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <Entry x:Name="txtJobTitle"
+                   Placeholder="Job Title" />
+
+            <Entry x:Name="txtCompanyName"
+                   Placeholder="Company Name" />
+
+            <Entry x:Name="txtLocation"
+                   Placeholder="Location" />
+
+            <Entry x:Name="txtJobUrl"
+                   Placeholder="Job URL" />
+
+            <Entry x:Name="txtSalaryInfo"
+                   Placeholder="Salary Info" />
+
+            <Picker x:Name="pkStage"
+                    Title="Select Stage" />
+
+            <Editor x:Name="txtNotes"
+                    Placeholder="Notes"
+                    AutoSize="TextChanges"
+                    HeightRequest="120" />
+
+            <Button Text="Save Manual Job"
+                    Clicked="BtnSaveJob_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

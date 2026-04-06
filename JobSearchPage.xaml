@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CareerFlow.JobSearchPage"
+             Title="Job Search">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Job Search API Test"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <Entry x:Name="txtKeyword"
+                   Placeholder="Keyword"
+                   Text="software developer" />
+
+            <Entry x:Name="txtLocation"
+                   Placeholder="Location"
+                   Text="Toronto" />
+
+            <Button Text="Test Job API"
+                    Clicked="BtnTestApi_Clicked" />
+
+            <CollectionView x:Name="cvJobResults">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="LightGray"
+                                StrokeThickness="1"
+                                Padding="10"
+                                Margin="0,5">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding JobTitle}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding CompanyName}" />
+                                <Label Text="{Binding Location}" />
+                                <Label Text="{Binding SalaryInfo}" />
+                                <Label Text="{Binding SourcePlatform}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

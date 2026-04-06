@@ -1,24 +1,29 @@
-﻿namespace CareerFlow
+﻿namespace CareerFlow;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    public MainPage()
     {
-        int count = 0;
+        InitializeComponent();
+    }
 
-        public MainPage()
-        {
-            InitializeComponent();
-        }
+    private async void BtnJobSearch_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(JobSearchPage));
+    }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
-        {
-            count++;
+    private async void BtnSavedJobs_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(SavedJobsPage));
+    }
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+    private async void BtnManualJobEntry_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ManualJobEntryPage));
+    }
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
-        }
+    private async void BtnReminders_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(RemindersPage));
     }
 }

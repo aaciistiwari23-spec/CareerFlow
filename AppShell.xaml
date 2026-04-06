@@ -6,9 +6,15 @@
     xmlns:local="clr-namespace:CareerFlow"
     Title="CareerFlow">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
 
+        <ShellContent
+            Title="Job Search"
+            ContentTemplate="{DataTemplate local:JobSearchPage}"
+            Route="JobSearchPage" />
+    </TabBar>
 </Shell>

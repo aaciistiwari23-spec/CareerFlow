@@ -1,25 +1,27 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using CareerFlow.Data;
+using CareerFlow.Services;
 
-namespace CareerFlow
+namespace CareerFlow;
+
+public static class MauiProgram
 {
-    public static class MauiProgram
+    public static MauiApp CreateMauiApp()
     {
-        public static MauiApp CreateMauiApp()
-        {
-            var builder = MauiApp.CreateBuilder();
-            builder
-                .UseMauiApp<App>()
-                .ConfigureFonts(fonts =>
-                {
-                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                });
+        var builder = MauiApp.CreateBuilder();
 
-#if DEBUG
-    		builder.Logging.AddDebug();
-#endif
+        builder
+            .UseMauiApp<App>()
+            .ConfigureFonts(fonts =>
+            {
+                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+            });
 
-            return builder.Build();
-        }
+        builder.Services.AddSingleton<IJobApplicationRepository, JobApplicationRepository>();
+        builder.Services.AddSingleton(new HttpClient());
+        builder.Services.AddSingleton<IJobSearchService, JobSearchService>();
+        builder.Services.AddTransient<JobSearchPage>();
+
+        return builder.Build();
     }
 }

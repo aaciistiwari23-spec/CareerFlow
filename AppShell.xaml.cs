@@ -1,10 +1,13 @@
-﻿namespace CareerFlow
+﻿namespace CareerFlow;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell()
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+
+        Routing.RegisterRoute(nameof(SavedJobsPage), typeof(SavedJobsPage));
+        Routing.RegisterRoute(nameof(RemindersPage), typeof(RemindersPage));
+        Routing.RegisterRoute(nameof(ManualJobEntryPage), typeof(ManualJobEntryPage));
     }
 }
