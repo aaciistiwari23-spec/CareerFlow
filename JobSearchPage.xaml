@@ -2,50 +2,159 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CareerFlow.JobSearchPage"
-             Title="Job Search">
+             Title="Job Search"
+             BackgroundColor="{StaticResource PageBg}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="12">
+        <VerticalStackLayout Padding="24"
+                             Spacing="20"
+                             MaximumWidthRequest="1100"
+                             HorizontalOptions="Center">
+
             <Label Text="Job Search"
-                   FontSize="24"
-                   FontAttributes="Bold" />
+                   Style="{StaticResource PageTitleStyle}" />
 
-            <Entry x:Name="txtKeyword"
-                   Placeholder="Keyword"
-                   Text="software developer" />
+            <Label Text="Search jobs with more control and review full details before saving them."
+                   Style="{StaticResource MutedTextStyle}" />
 
-            <Entry x:Name="txtLocation"
-                   Placeholder="Location"
-                   Text="Toronto" />
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="18">
 
-            <Button Text="Search Jobs"
-                    Clicked="BtnTestApi_Clicked" />
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Search Filters"
+                           Style="{StaticResource SectionTitleStyle}" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Keyword"
+                               Style="{StaticResource MutedTextStyle}" />
+                        <Entry x:Name="txtKeyword"
+                               Placeholder="Enter job title or keyword"
+                               Text="software developer"
+                               Style="{StaticResource EntryStyleModern}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Location"
+                               Style="{StaticResource MutedTextStyle}" />
+                        <Entry x:Name="txtLocation"
+                               Placeholder="Enter city or location"
+                               Text="Toronto"
+                               Style="{StaticResource EntryStyleModern}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Exclude Keyword"
+                               Style="{StaticResource MutedTextStyle}" />
+                        <Entry x:Name="txtExcludeKeyword"
+                               Placeholder="Optional keyword to exclude"
+                               Style="{StaticResource EntryStyleModern}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Minimum Salary"
+                               Style="{StaticResource MutedTextStyle}" />
+                        <Entry x:Name="txtMinSalary"
+                               Placeholder="Optional minimum salary"
+                               Keyboard="Numeric"
+                               Style="{StaticResource EntryStyleModern}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Sort By"
+                               Style="{StaticResource MutedTextStyle}" />
+                        <Picker x:Name="pkSortBy"
+                                Title="Select sort option"
+                                Style="{StaticResource PickerStyleModern}"
+                                Margin="0,0,0,4">
+                            <Picker.Items>
+                                <x:String>relevance</x:String>
+                                <x:String>date</x:String>
+                                <x:String>salary</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*"
+                          RowDefinitions="Auto,Auto"
+                          RowSpacing="10">
+
+                        <HorizontalStackLayout Grid.Row="0"
+                                               Spacing="10"
+                                               VerticalOptions="Center">
+                            <CheckBox x:Name="chkFullTime"
+                                      VerticalOptions="Center" />
+                            <Label Text="Full-time only"
+                                   VerticalTextAlignment="Center"
+                                   Style="{StaticResource MutedTextStyle}" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Grid.Row="1"
+                                               Spacing="10"
+                                               VerticalOptions="Center">
+                            <CheckBox x:Name="chkPermanent"
+                                      VerticalOptions="Center" />
+                            <Label Text="Permanent only"
+                                   VerticalTextAlignment="Center"
+                                   Style="{StaticResource MutedTextStyle}" />
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <Button Text="Search Jobs"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Clicked="BtnSearchJobs_Clicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Search Results"
+                   Style="{StaticResource SectionTitleStyle}" />
 
             <CollectionView x:Name="cvJobResults"
                             SelectionMode="Single"
                             SelectionChanged="CvJobResults_SelectionChanged">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Border Stroke="LightGray"
+                        <Border BackgroundColor="{StaticResource CardBg}"
+                                Stroke="{StaticResource CardBorder}"
                                 StrokeThickness="1"
-                                Padding="10"
-                                Margin="0,5">
-                            <VerticalStackLayout Spacing="4">
+                                StrokeShape="RoundRectangle 18"
+                                Padding="16"
+                                Margin="0,0,0,14">
+                            <VerticalStackLayout Spacing="6">
                                 <Label Text="{Binding JobTitle}"
                                        FontSize="18"
-                                       FontAttributes="Bold" />
-                                <Label Text="{Binding CompanyName}" />
-                                <Label Text="{Binding Location}" />
-                                <Label Text="{Binding SalaryInfo}" />
-                                <Label Text="{Binding SourcePlatform}" />
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextDark}" />
+
+                                <Label Text="{Binding CompanyName}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource PrimaryBlueDark}" />
+
+                                <Label Text="{Binding Location}"
+                                       Style="{StaticResource MutedTextStyle}" />
+
+                                <Label Text="{Binding SalaryInfo}"
+                                       Style="{StaticResource MutedTextStyle}" />
+
+                                <Label Text="{Binding ContractType}"
+                                       Style="{StaticResource MutedTextStyle}" />
+
+                                <Label Text="{Binding CategoryLabel}"
+                                       Style="{StaticResource MutedTextStyle}" />
+
                                 <Label Text="{Binding DescriptionSnippet}"
+                                       Style="{StaticResource MutedTextStyle}"
                                        LineBreakMode="TailTruncation"
-                                       MaxLines="2" />
+                                       MaxLines="3" />
                             </VerticalStackLayout>
                         </Border>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

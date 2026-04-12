@@ -4,54 +4,102 @@ using CareerFlow.Utilities;
 
 namespace CareerFlow;
 
-[QueryProperty(nameof(JobTitle), "JobTitle")]
-[QueryProperty(nameof(CompanyName), "CompanyName")]
-[QueryProperty(nameof(Location), "Location")]
-[QueryProperty(nameof(JobUrl), "JobUrl")]
-[QueryProperty(nameof(DescriptionSnippet), "DescriptionSnippet")]
-[QueryProperty(nameof(SalaryInfo), "SalaryInfo")]
-[QueryProperty(nameof(SourcePlatform), "SourcePlatform")]
 public partial class JobDetailPage : ContentPage
 {
-    public string JobTitle { get; set; } = string.Empty;
-    public string CompanyName { get; set; } = string.Empty;
-    public string Location { get; set; } = string.Empty;
-    public string JobUrl { get; set; } = string.Empty;
-    public string DescriptionSnippet { get; set; } = string.Empty;
-    public string SalaryInfo { get; set; } = string.Empty;
-    public string SourcePlatform { get; set; } = string.Empty;
+    private JobSearchResultDto? _selectedJob;
 
     public JobDetailPage()
     {
         InitializeComponent();
-        BindingContext = this;
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        _selectedJob = App.SelectedJobResult;
+
+        if (_selectedJob == null)
+        {
+            lblJobTitle.Text = "No job selected";
+            lblCompanyName.Text = "";
+            lblLocation.Text = "";
+            lblSalaryInfo.Text = "";
+            lblContractType.Text = "";
+            lblContractTime.Text = "";
+            lblCategory.Text = "";
+            lblCreatedUtc.Text = "";
+            lblDescription.Text = "No description available.";
+            lblJobUrl.Text = "";
+            return;
+        }
+
+        lblJobTitle.Text = string.IsNullOrWhiteSpace(_selectedJob.JobTitle)
+            ? "No title"
+            : _selectedJob.JobTitle;
+
+        lblCompanyName.Text = string.IsNullOrWhiteSpace(_selectedJob.CompanyName)
+            ? "Unknown company"
+            : _selectedJob.CompanyName;
+
+        lblLocation.Text = string.IsNullOrWhiteSpace(_selectedJob.Location)
+            ? "Location: Not provided"
+            : $"Location: {_selectedJob.Location}";
+
+        lblSalaryInfo.Text = string.IsNullOrWhiteSpace(_selectedJob.SalaryInfo)
+            ? "Salary: Not provided"
+            : $"Salary: {_selectedJob.SalaryInfo}";
+
+        lblContractType.Text = string.IsNullOrWhiteSpace(_selectedJob.ContractType)
+            ? "Contract Type: Not provided"
+            : $"Contract Type: {_selectedJob.ContractType}";
+
+        lblContractTime.Text = string.IsNullOrWhiteSpace(_selectedJob.ContractTime)
+            ? "Contract Time: Not provided"
+            : $"Contract Time: {_selectedJob.ContractTime}";
+
+        lblCategory.Text = string.IsNullOrWhiteSpace(_selectedJob.CategoryLabel)
+            ? "Category: Not provided"
+            : $"Category: {_selectedJob.CategoryLabel}";
+
+        lblCreatedUtc.Text = string.IsNullOrWhiteSpace(_selectedJob.CreatedUtc)
+            ? "Posted: Not provided"
+            : $"Posted: {_selectedJob.CreatedUtc}";
+
+        lblDescription.Text = string.IsNullOrWhiteSpace(_selectedJob.DescriptionSnippet)
+            ? "No description available"
+            : _selectedJob.DescriptionSnippet;
+
+        lblJobUrl.Text = string.IsNullOrWhiteSpace(_selectedJob.JobUrl)
+            ? "Not provided"
+            : _selectedJob.JobUrl;
     }
 
     private async void BtnSaveToTracker_Clicked(object sender, EventArgs e)
     {
         try
         {
-            JobSearchResultDto dto = new()
+            if (_selectedJob == null)
             {
-                JobTitle = JobTitle,
-                CompanyName = CompanyName,
-                Location = Location,
-                JobUrl = JobUrl,
-                DescriptionSnippet = DescriptionSnippet,
-                SalaryInfo = SalaryInfo,
-                SourcePlatform = SourcePlatform
-            };
+                await DisplayAlert("Error", "No job is currently selected.", "OK");
+                return;
+            }
 
-            JobApplication jobApplication = JobMapper.MapToJobApplication(dto);
+            JobApplication jobApplication = JobMapper.MapToJobApplication(_selectedJob);
 
             await App.JobApplicationRepo.AddAsync(jobApplication);
 
             await DisplayAlert("Success", "Job saved to tracker successfully.", "OK");
-            await Shell.Current.GoToAsync(nameof(SavedJobsPage));
+            await Shell.Current.GoToAsync("//SavedJobsPageTab");
         }
         catch (Exception ex)
         {
             await DisplayAlert("Save Error", ex.Message, "OK");
         }
+    }
+
+    private async void BtnBackToSearch_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//JobSearchPage");
     }
 }

@@ -19,7 +19,11 @@ public partial class SavedJobsPage : ContentPage
     {
         try
         {
-            cvSavedJobs.ItemsSource = await App.JobApplicationRepo.GetAllAsync();
+            List<JobApplication> jobs = await App.JobApplicationRepo.GetAllAsync();
+
+            cvSavedJobs.ItemsSource = jobs;
+            emptyStateCard.IsVisible = jobs.Count == 0;
+            cvSavedJobs.IsVisible = jobs.Count > 0;
         }
         catch (Exception ex)
         {
@@ -37,6 +41,10 @@ public partial class SavedJobsPage : ContentPage
                 CompanyName = "NorthStar Systems",
                 Location = "Hamilton, ON",
                 Stage = "Wishlist",
+                SalaryInfo = "55000 - 65000",
+                SourcePlatform = "Manual Test",
+                CategoryLabel = "IT Jobs",
+                Description = "Sample saved job used for testing the tracker list.",
                 Notes = "Added during testing."
             };
 
@@ -49,6 +57,11 @@ public partial class SavedJobsPage : ContentPage
         {
             await DisplayAlert("Error Saving Job", ex.Message, "OK");
         }
+    }
+
+    private async void BtnGoToManualEntry_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//ManualJobEntryPageTab");
     }
 
     private async void CvSavedJobs_SelectionChanged(object sender, SelectionChangedEventArgs e)

@@ -10,6 +10,9 @@ namespace CareerFlow.DTOs
 
     public class AdzunaJobDto
     {
+        [JsonPropertyName("id")]
+        public string? Id { get; set; }
+
         [JsonPropertyName("title")]
         public string? Title { get; set; }
 
@@ -18,6 +21,9 @@ namespace CareerFlow.DTOs
 
         [JsonPropertyName("description")]
         public string? Description { get; set; }
+
+        [JsonPropertyName("created")]
+        public string? Created { get; set; }
 
         [JsonPropertyName("company")]
         public AdzunaCompanyDto? Company { get; set; }
@@ -30,6 +36,15 @@ namespace CareerFlow.DTOs
 
         [JsonPropertyName("salary_max")]
         public decimal? SalaryMax { get; set; }
+
+        [JsonPropertyName("contract_type")]
+        public string? ContractType { get; set; }
+
+        [JsonPropertyName("contract_time")]
+        public string? ContractTime { get; set; }
+
+        [JsonPropertyName("category")]
+        public AdzunaCategoryDto? Category { get; set; }
     }
 
     public class AdzunaCompanyDto
@@ -42,5 +57,14 @@ namespace CareerFlow.DTOs
     {
         [JsonPropertyName("display_name")]
         public string? DisplayName { get; set; }
+    }
+
+    public class AdzunaCategoryDto
+    {
+        [JsonPropertyName("label")]
+        public string? Label { get; set; }
+
+        [JsonPropertyName("tag")]
+        public string? Tag { get; set; }
     }
 }

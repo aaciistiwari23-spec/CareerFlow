@@ -55,13 +55,18 @@ public partial class ManualJobEntryPage : ContentPage
             await App.JobApplicationRepo.AddAsync(newJob);
 
             await DisplayAlert("Success", "Manual job saved successfully.", "OK");
-
             ClearForm();
+            await Shell.Current.GoToAsync("//SavedJobsPageTab");
         }
         catch (Exception ex)
         {
             await DisplayAlert("Error", ex.Message, "OK");
         }
+    }
+
+    private void BtnClear_Clicked(object sender, EventArgs e)
+    {
+        ClearForm();
     }
 
     private void ClearForm()

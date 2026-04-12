@@ -2,31 +2,160 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CareerFlow.MainPage"
-             Title="CareerFlow">
+             Title="Home"
+             BackgroundColor="Black"
+             Shell.NavBarIsVisible="False">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
-            <Label Text="CareerFlow"
-                   FontSize="28"
-                   FontAttributes="Bold" />
+    <Grid>
+        <Image Source="cfbkg.png"
+               Aspect="AspectFill" />
 
-            <Label Text="Job Search and Application Tracking System"
-                   FontSize="18" />
+        <Grid BackgroundColor="#7A0F172A" />
 
-            <Label Text="Week 1 structure based on the approved proposal."
-                   FontSize="16" />
+        <ScrollView>
+            <VerticalStackLayout Padding="24,28,24,30"
+                                 Spacing="22"
+                                 MaximumWidthRequest="900"
+                                 HorizontalOptions="Center">
 
-            <Button Text="Go to Job Search"
-                    Clicked="BtnJobSearch_Clicked" />
+                <VerticalStackLayout Spacing="8"
+                                     Margin="0,6,0,0">
+                    <Label Text="CareerFlow"
+                           TextColor="White"
+                           FontSize="34"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center" />
 
-            <Button Text="Go to Saved Jobs"
-                    Clicked="BtnSavedJobs_Clicked" />
+                    <Label Text="Search, track, and manage your full job search in one place."
+                           TextColor="#E2E8F0"
+                           FontSize="16"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
 
-            <Button Text="Go to Manual Job Entry"
-                    Clicked="BtnManualJobEntry_Clicked" />
+                <VerticalStackLayout VerticalOptions="Center"
+                                     Spacing="12"
+                                     Margin="0,28,0,8">
 
-            <Button Text="Go to Reminders"
-                    Clicked="BtnReminders_Clicked" />
-        </VerticalStackLayout>
-    </ScrollView>
+                    <Label Text="Find Your"
+                           HorizontalTextAlignment="Center"
+                           TextColor="White"
+                           FontSize="44"
+                           FontAttributes="Bold"
+                           LineBreakMode="WordWrap" />
+
+                    <Label Text="Dream Job"
+                           HorizontalTextAlignment="Center"
+                           TextColor="#F6C453"
+                           FontSize="56"
+                           FontAttributes="Bold"
+                           Margin="0,-10,0,0"
+                           LineBreakMode="WordWrap" />
+
+                    <Label Text="Discover opportunities, save applications, and stay on top of reminders with a smoother workflow."
+                           HorizontalTextAlignment="Center"
+                           TextColor="#E2E8F0"
+                           FontSize="15"
+                           LineBreakMode="WordWrap"
+                           Margin="0,8,0,0" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="12"
+                                     MaximumWidthRequest="420"
+                                     HorizontalOptions="Center"
+                                     Margin="0,8,0,8">
+
+                    <Button Text="Search Jobs"
+                            Clicked="BtnJobSearch_Clicked"
+                            BackgroundColor="#1D5CFF"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="17"
+                            CornerRadius="18"
+                            Padding="26,16"
+                            HeightRequest="54" />
+
+                    <Button Text="Manage Applications"
+                            Clicked="BtnSavedJobs_Clicked"
+                            BackgroundColor="White"
+                            TextColor="#163C89"
+                            FontAttributes="Bold"
+                            FontSize="17"
+                            CornerRadius="18"
+                            Padding="26,16"
+                            HeightRequest="54" />
+
+                    <Button Text="Add Job Manually"
+                            Clicked="BtnManualJobEntry_Clicked"
+                            BackgroundColor="#F6C453"
+                            TextColor="#163C89"
+                            FontAttributes="Bold"
+                            FontSize="17"
+                            CornerRadius="18"
+                            Padding="26,16"
+                            HeightRequest="54" />
+                </VerticalStackLayout>
+
+                <Border Stroke="#33FFFFFF"
+                        StrokeThickness="1"
+                        BackgroundColor="#1AFFFFFF"
+                        StrokeShape="RoundRectangle 22"
+                        Padding="18"
+                        Margin="0,10,0,0">
+                    <VerticalStackLayout Spacing="16">
+
+                        <Label Text="Core Features"
+                               TextColor="White"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center" />
+
+                        <VerticalStackLayout Spacing="14">
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Job Search"
+                                       TextColor="White"
+                                       FontSize="18"
+                                       FontAttributes="Bold" />
+                                <Label Text="Search live jobs from the connected API and review details before saving."
+                                       TextColor="#E2E8F0"
+                                       FontSize="14"
+                                       LineBreakMode="WordWrap" />
+                            </VerticalStackLayout>
+
+                            <BoxView HeightRequest="1"
+                                     Color="#33FFFFFF" />
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Application Tracker"
+                                       TextColor="White"
+                                       FontSize="18"
+                                       FontAttributes="Bold" />
+                                <Label Text="Keep all saved jobs organized from wishlist to onboarding."
+                                       TextColor="#E2E8F0"
+                                       FontSize="14"
+                                       LineBreakMode="WordWrap" />
+                            </VerticalStackLayout>
+
+                            <BoxView HeightRequest="1"
+                                     Color="#33FFFFFF" />
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Reminders and Notes"
+                                       TextColor="White"
+                                       FontSize="18"
+                                       FontAttributes="Bold" />
+                                <Label Text="Stay ready for follow-ups, deadlines, and interview preparation."
+                                       TextColor="#E2E8F0"
+                                       FontSize="14"
+                                       LineBreakMode="WordWrap" />
+                            </VerticalStackLayout>
+
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>

@@ -2,35 +2,111 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CareerFlow.SavedJobsPage"
-             Title="Saved Jobs">
+             Title="Saved Jobs"
+             BackgroundColor="{StaticResource PageBg}">
 
-    <VerticalStackLayout Padding="20" Spacing="12">
-        <Label Text="Saved Jobs"
-               FontSize="24"
-               FontAttributes="Bold" />
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20"
+                                 Spacing="18"
+                                 MaximumWidthRequest="980"
+                                 HorizontalOptions="Center">
 
-        <Button Text="Add Sample Job"
-                Clicked="BtnAddSampleJob_Clicked" />
+                <Label Text="Saved Jobs"
+                       Style="{StaticResource PageTitleStyle}" />
 
-        <CollectionView x:Name="cvSavedJobs"
-                        SelectionMode="Single"
-                        SelectionChanged="CvSavedJobs_SelectionChanged">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Border Stroke="LightGray"
-                            StrokeThickness="1"
-                            Padding="10"
-                            Margin="0,5">
-                        <VerticalStackLayout Spacing="4">
-                            <Label Text="{Binding JobTitle}" FontAttributes="Bold" FontSize="18" />
-                            <Label Text="{Binding CompanyName}" />
-                            <Label Text="{Binding Location}" />
-                            <Label Text="{Binding Stage}" />
-                            <Label Text="{Binding SalaryInfo}" />
-                        </VerticalStackLayout>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-    </VerticalStackLayout>
+                <Label Text="Review and manage jobs already saved into your tracker."
+                       Style="{StaticResource MutedTextStyle}" />
+
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="12">
+                    <Button Grid.Column="0"
+                            Text="Add Sample Job"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Clicked="BtnAddSampleJob_Clicked" />
+
+                    <Button Grid.Column="1"
+                            Text="Add Job Manually"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Clicked="BtnGoToManualEntry_Clicked" />
+                </Grid>
+
+                <Border x:Name="emptyStateCard"
+                        BackgroundColor="{StaticResource CardBg}"
+                        Stroke="{StaticResource CardBorder}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="24"
+                        IsVisible="False">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="No saved jobs yet"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextDark}" />
+
+                        <Label Text="Search jobs from the API or add a job manually to start building your tracker."
+                               Style="{StaticResource MutedTextStyle}"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <CollectionView x:Name="cvSavedJobs"
+                                SelectionMode="Single"
+                                SelectionChanged="CvSavedJobs_SelectionChanged">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="{StaticResource CardBg}"
+                                    Stroke="{StaticResource CardBorder}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 18"
+                                    Padding="16"
+                                    Margin="0,0,0,12">
+                                <VerticalStackLayout Spacing="8">
+
+                                    <Label Text="{Binding JobTitle}"
+                                           FontSize="19"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource TextDark}" />
+
+                                    <Label Text="{Binding CompanyName}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource PrimaryBlueDark}" />
+
+                                    <Grid ColumnDefinitions="*,*"
+                                          ColumnSpacing="12">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Location}"
+                                               Style="{StaticResource MutedTextStyle}" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Stage}"
+                                               Style="{StaticResource MutedTextStyle}" />
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,*"
+                                          ColumnSpacing="12">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding SalaryInfo}"
+                                               Style="{StaticResource MutedTextStyle}" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding SourcePlatform}"
+                                               Style="{StaticResource MutedTextStyle}" />
+                                    </Grid>
+
+                                    <Label Text="{Binding CategoryLabel}"
+                                           Style="{StaticResource MutedTextStyle}" />
+
+                                    <Label Text="{Binding Description}"
+                                           Style="{StaticResource MutedTextStyle}"
+                                           LineBreakMode="TailTruncation"
+                                           MaxLines="3" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>

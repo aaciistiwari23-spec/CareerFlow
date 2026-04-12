@@ -11,14 +11,23 @@ public partial class JobSearchPage : ContentPage
     {
         InitializeComponent();
         _jobSearchService = jobSearchService;
+        pkSortBy.SelectedIndex = 0;
     }
 
-    private async void BtnTestApi_Clicked(object sender, EventArgs e)
+    private async void BtnSearchJobs_Clicked(object sender, EventArgs e)
     {
         try
         {
             string keyword = txtKeyword.Text?.Trim() ?? "";
             string location = txtLocation.Text?.Trim() ?? "";
+            string excludeKeyword = txtExcludeKeyword.Text?.Trim() ?? "";
+            string sortBy = pkSortBy.SelectedItem?.ToString() ?? "relevance";
+
+            decimal? minSalary = null;
+            if (decimal.TryParse(txtMinSalary.Text, out decimal salaryValue))
+            {
+                minSalary = salaryValue;
+            }
 
             if (string.IsNullOrWhiteSpace(keyword))
             {
@@ -32,7 +41,16 @@ public partial class JobSearchPage : ContentPage
                 return;
             }
 
-            cvJobResults.ItemsSource = await _jobSearchService.SearchJobsAsync(keyword, location);
+            List<JobSearchResultDto> results = await _jobSearchService.SearchJobsAsync(
+                keyword,
+                location,
+                excludeKeyword,
+                sortBy,
+                minSalary,
+                chkFullTime.IsChecked,
+                chkPermanent.IsChecked);
+
+            cvJobResults.ItemsSource = results;
         }
         catch (Exception ex)
         {
@@ -52,19 +70,11 @@ public partial class JobSearchPage : ContentPage
             if (selectedJob == null)
                 return;
 
-            string route =
-                $"{nameof(JobDetailPage)}" +
-                $"?JobTitle={Uri.EscapeDataString(selectedJob.JobTitle)}" +
-                $"&CompanyName={Uri.EscapeDataString(selectedJob.CompanyName)}" +
-                $"&Location={Uri.EscapeDataString(selectedJob.Location)}" +
-                $"&JobUrl={Uri.EscapeDataString(selectedJob.JobUrl)}" +
-                $"&DescriptionSnippet={Uri.EscapeDataString(selectedJob.DescriptionSnippet)}" +
-                $"&SalaryInfo={Uri.EscapeDataString(selectedJob.SalaryInfo)}" +
-                $"&SourcePlatform={Uri.EscapeDataString(selectedJob.SourcePlatform)}";
-
             ((CollectionView)sender).SelectedItem = null;
 
-            await Shell.Current.GoToAsync(route);
+            App.SelectedJobResult = selectedJob;
+
+            await Shell.Current.GoToAsync(nameof(JobDetailPage));
         }
         catch (Exception ex)
         {

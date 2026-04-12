@@ -2,34 +2,82 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CareerFlow.SavedJobDetailPage"
-             Title="Saved Job Details">
+             Title="Saved Job Details"
+             BackgroundColor="{StaticResource PageBg}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="12">
+        <VerticalStackLayout Padding="20"
+                             Spacing="18"
+                             MaximumWidthRequest="960"
+                             HorizontalOptions="Center">
+
             <Label Text="Saved Job Details"
-                   FontSize="24"
-                   FontAttributes="Bold" />
+                   Style="{StaticResource PageTitleStyle}" />
 
-            <Label Text="Job Title" FontAttributes="Bold" />
-            <Label x:Name="lblJobTitle" />
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
 
-            <Label Text="Company" FontAttributes="Bold" />
-            <Label x:Name="lblCompanyName" />
+                <VerticalStackLayout Spacing="14">
 
-            <Label Text="Location" FontAttributes="Bold" />
-            <Label x:Name="lblLocation" />
+                    <Label x:Name="lblJobTitle"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextDark}" />
 
-            <Label Text="Stage" FontAttributes="Bold" />
-            <Label x:Name="lblStage" />
+                    <Label x:Name="lblCompanyName"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryBlueDark}" />
 
-            <Label Text="Salary" FontAttributes="Bold" />
-            <Label x:Name="lblSalaryInfo" />
+                    <Label x:Name="lblLocation"
+                           Style="{StaticResource MutedTextStyle}" />
 
-            <Label Text="Job URL" FontAttributes="Bold" />
-            <Label x:Name="lblJobUrl" />
+                    <Label x:Name="lblStage"
+                           Style="{StaticResource MutedTextStyle}" />
 
-            <Label Text="Notes" FontAttributes="Bold" />
-            <Label x:Name="lblNotes" />
+                    <Label x:Name="lblSalaryInfo"
+                           Style="{StaticResource MutedTextStyle}" />
+
+                    <Label x:Name="lblSourcePlatform"
+                           Style="{StaticResource MutedTextStyle}" />
+
+                    <Label x:Name="lblCategory"
+                           Style="{StaticResource MutedTextStyle}" />
+
+                    <Label x:Name="lblContractType"
+                           Style="{StaticResource MutedTextStyle}" />
+
+                    <Label x:Name="lblContractTime"
+                           Style="{StaticResource MutedTextStyle}" />
+
+                    <Label x:Name="lblCreatedUtc"
+                           Style="{StaticResource MutedTextStyle}" />
+
+                    <Label Text="Job URL"
+                           Style="{StaticResource SectionTitleStyle}" />
+                    <Label x:Name="lblJobUrl"
+                           FontSize="14"
+                           TextColor="{StaticResource PrimaryBlueDark}"
+                           LineBreakMode="CharacterWrap" />
+
+                    <Label Text="Description"
+                           Style="{StaticResource SectionTitleStyle}" />
+                    <Label x:Name="lblDescription"
+                           FontSize="14"
+                           TextColor="{StaticResource TextMuted}"
+                           LineBreakMode="WordWrap" />
+
+                    <Label Text="Notes"
+                           Style="{StaticResource SectionTitleStyle}" />
+                    <Label x:Name="lblNotes"
+                           FontSize="14"
+                           TextColor="{StaticResource TextMuted}"
+                           LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Border>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

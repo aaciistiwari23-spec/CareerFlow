@@ -43,10 +43,16 @@ public partial class SavedJobDetailPage : ContentPage
 
             lblJobTitle.Text = job.JobTitle;
             lblCompanyName.Text = job.CompanyName;
-            lblLocation.Text = job.Location;
-            lblStage.Text = job.Stage;
-            lblSalaryInfo.Text = string.IsNullOrWhiteSpace(job.SalaryInfo) ? "Not provided" : job.SalaryInfo;
+            lblLocation.Text = string.IsNullOrWhiteSpace(job.Location) ? "Location: Not provided" : $"Location: {job.Location}";
+            lblStage.Text = $"Stage: {job.Stage}";
+            lblSalaryInfo.Text = string.IsNullOrWhiteSpace(job.SalaryInfo) ? "Salary: Not provided" : $"Salary: {job.SalaryInfo}";
+            lblSourcePlatform.Text = string.IsNullOrWhiteSpace(job.SourcePlatform) ? "Source: Not provided" : $"Source: {job.SourcePlatform}";
+            lblCategory.Text = string.IsNullOrWhiteSpace(job.CategoryLabel) ? "Category: Not provided" : $"Category: {job.CategoryLabel}";
+            lblContractType.Text = string.IsNullOrWhiteSpace(job.ContractType) ? "Contract Type: Not provided" : $"Contract Type: {job.ContractType}";
+            lblContractTime.Text = string.IsNullOrWhiteSpace(job.ContractTime) ? "Contract Time: Not provided" : $"Contract Time: {job.ContractTime}";
+            lblCreatedUtc.Text = string.IsNullOrWhiteSpace(job.CreatedUtc) ? "Posted: Not provided" : $"Posted: {job.CreatedUtc}";
             lblJobUrl.Text = string.IsNullOrWhiteSpace(job.JobUrl) ? "Not provided" : job.JobUrl;
+            lblDescription.Text = string.IsNullOrWhiteSpace(job.Description) ? "No description available" : job.Description;
             lblNotes.Text = string.IsNullOrWhiteSpace(job.Notes) ? "No notes" : job.Notes;
         }
         catch (Exception ex)

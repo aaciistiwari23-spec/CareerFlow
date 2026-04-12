@@ -2,39 +2,95 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CareerFlow.ManualJobEntryPage"
-             Title="Manual Job Entry">
+             Title="Manual Entry"
+             BackgroundColor="{StaticResource PageBg}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="12">
+        <VerticalStackLayout Padding="20"
+                             Spacing="18"
+                             MaximumWidthRequest="760"
+                             HorizontalOptions="Center">
+
             <Label Text="Manual Job Entry"
-                   FontSize="24"
-                   FontAttributes="Bold" />
+                   Style="{StaticResource PageTitleStyle}" />
 
-            <Entry x:Name="txtJobTitle"
-                   Placeholder="Job Title" />
+            <Label Text="Add jobs found on other portals or company websites into your tracker."
+                   Style="{StaticResource MutedTextStyle}" />
 
-            <Entry x:Name="txtCompanyName"
-                   Placeholder="Company Name" />
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
 
-            <Entry x:Name="txtLocation"
-                   Placeholder="Location" />
+                <VerticalStackLayout Spacing="14">
 
-            <Entry x:Name="txtJobUrl"
-                   Placeholder="Job URL" />
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Job Title" Style="{StaticResource MutedTextStyle}" />
+                        <Entry x:Name="txtJobTitle"
+                               Placeholder="Enter job title"
+                               Style="{StaticResource EntryStyleModern}" />
+                    </VerticalStackLayout>
 
-            <Entry x:Name="txtSalaryInfo"
-                   Placeholder="Salary Info" />
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Company Name" Style="{StaticResource MutedTextStyle}" />
+                        <Entry x:Name="txtCompanyName"
+                               Placeholder="Enter company name"
+                               Style="{StaticResource EntryStyleModern}" />
+                    </VerticalStackLayout>
 
-            <Picker x:Name="pkStage"
-                    Title="Select Stage" />
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Location" Style="{StaticResource MutedTextStyle}" />
+                        <Entry x:Name="txtLocation"
+                               Placeholder="Enter location"
+                               Style="{StaticResource EntryStyleModern}" />
+                    </VerticalStackLayout>
 
-            <Editor x:Name="txtNotes"
-                    Placeholder="Notes"
-                    AutoSize="TextChanges"
-                    HeightRequest="120" />
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Job URL" Style="{StaticResource MutedTextStyle}" />
+                        <Entry x:Name="txtJobUrl"
+                               Placeholder="Enter job URL"
+                               Style="{StaticResource EntryStyleModern}" />
+                    </VerticalStackLayout>
 
-            <Button Text="Save Manual Job"
-                    Clicked="BtnSaveJob_Clicked" />
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Salary Info" Style="{StaticResource MutedTextStyle}" />
+                        <Entry x:Name="txtSalaryInfo"
+                               Placeholder="Enter salary info"
+                               Style="{StaticResource EntryStyleModern}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Application Stage" Style="{StaticResource MutedTextStyle}" />
+                        <Picker x:Name="pkStage"
+                                Title="Select stage"
+                                Style="{StaticResource PickerStyleModern}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Notes" Style="{StaticResource MutedTextStyle}" />
+                        <Editor x:Name="txtNotes"
+                                Placeholder="Add notes"
+                                HeightRequest="130"
+                                Style="{StaticResource EditorStyleModern}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="12"
+                          Margin="0,8,0,0">
+                        <Button Grid.Column="0"
+                                Text="Save Manual Job"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Clicked="BtnSaveJob_Clicked" />
+
+                        <Button Grid.Column="1"
+                                Text="Clear Form"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Clicked="BtnClear_Clicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

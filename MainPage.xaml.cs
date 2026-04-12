@@ -14,16 +14,16 @@ public partial class MainPage : ContentPage
 
     private async void BtnSavedJobs_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(SavedJobsPage));
+        await Shell.Current.GoToAsync("//SavedJobsPageTab");
     }
 
     private async void BtnManualJobEntry_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(ManualJobEntryPage));
+        await Shell.Current.GoToAsync("//ManualJobEntryPageTab");
     }
 
     private async void BtnReminders_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(RemindersPage));
+        await Shell.Current.GoToAsync("//RemindersPageTab");
     }
 }

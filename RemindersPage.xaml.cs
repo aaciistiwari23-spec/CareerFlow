@@ -6,4 +6,9 @@ public partial class RemindersPage : ContentPage
     {
         InitializeComponent();
     }
+
+    private async void BtnGoToSavedJobs_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//SavedJobsPageTab");
+    }
 }
