@@ -37,7 +37,7 @@ public partial class SavedJobsPage : ContentPage
                 CompanyName = "NorthStar Systems",
                 Location = "Hamilton, ON",
                 Stage = "Wishlist",
-                Notes = "Added during Week 1 SQLite testing."
+                Notes = "Added during testing."
             };
 
             await App.JobApplicationRepo.AddAsync(newJob);
@@ -48,6 +48,29 @@ public partial class SavedJobsPage : ContentPage
         catch (Exception ex)
         {
             await DisplayAlert("Error Saving Job", ex.Message, "OK");
+        }
+    }
+
+    private async void CvSavedJobs_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        try
+        {
+            if (e.CurrentSelection == null || e.CurrentSelection.Count == 0)
+                return;
+
+            JobApplication? selectedJob = e.CurrentSelection[0] as JobApplication;
+
+            if (selectedJob == null)
+                return;
+
+            ((CollectionView)sender).SelectedItem = null;
+
+            await Shell.Current.GoToAsync(
+                $"{nameof(SavedJobDetailPage)}?JobApplicationId={selectedJob.JobApplicationId}");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Navigation Error", ex.Message, "OK");
         }
     }
 }

@@ -10,5 +10,6 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(RemindersPage), typeof(RemindersPage));
         Routing.RegisterRoute(nameof(ManualJobEntryPage), typeof(ManualJobEntryPage));
         Routing.RegisterRoute(nameof(JobDetailPage), typeof(JobDetailPage));
+        Routing.RegisterRoute(nameof(SavedJobDetailPage), typeof(SavedJobDetailPage));
     }
 }

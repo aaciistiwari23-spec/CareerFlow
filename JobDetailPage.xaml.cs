@@ -1,4 +1,6 @@
+using CareerFlow.DTOs;
 using CareerFlow.Models;
+using CareerFlow.Utilities;
 
 namespace CareerFlow;
 
@@ -29,16 +31,18 @@ public partial class JobDetailPage : ContentPage
     {
         try
         {
-            JobApplication jobApplication = new()
+            JobSearchResultDto dto = new()
             {
                 JobTitle = JobTitle,
                 CompanyName = CompanyName,
                 Location = Location,
                 JobUrl = JobUrl,
+                DescriptionSnippet = DescriptionSnippet,
                 SalaryInfo = SalaryInfo,
-                Notes = $"Saved from {SourcePlatform}. {DescriptionSnippet}",
-                Stage = "Wishlist"
+                SourcePlatform = SourcePlatform
             };
+
+            JobApplication jobApplication = JobMapper.MapToJobApplication(dto);
 
             await App.JobApplicationRepo.AddAsync(jobApplication);
 

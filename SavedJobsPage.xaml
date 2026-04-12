@@ -12,7 +12,9 @@
         <Button Text="Add Sample Job"
                 Clicked="BtnAddSampleJob_Clicked" />
 
-        <CollectionView x:Name="cvSavedJobs">
+        <CollectionView x:Name="cvSavedJobs"
+                        SelectionMode="Single"
+                        SelectionChanged="CvSavedJobs_SelectionChanged">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Border Stroke="LightGray"
