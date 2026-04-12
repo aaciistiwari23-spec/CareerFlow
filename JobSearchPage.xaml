@@ -6,7 +6,7 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="12">
-            <Label Text="Job Search API Test"
+            <Label Text="Job Search"
                    FontSize="24"
                    FontAttributes="Bold" />
 
@@ -18,22 +18,29 @@
                    Placeholder="Location"
                    Text="Toronto" />
 
-            <Button Text="Test Job API"
+            <Button Text="Search Jobs"
                     Clicked="BtnTestApi_Clicked" />
 
-            <CollectionView x:Name="cvJobResults">
+            <CollectionView x:Name="cvJobResults"
+                            SelectionMode="Single"
+                            SelectionChanged="CvJobResults_SelectionChanged">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Border Stroke="LightGray"
                                 StrokeThickness="1"
                                 Padding="10"
                                 Margin="0,5">
-                            <VerticalStackLayout>
-                                <Label Text="{Binding JobTitle}" FontSize="18" FontAttributes="Bold" />
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding JobTitle}"
+                                       FontSize="18"
+                                       FontAttributes="Bold" />
                                 <Label Text="{Binding CompanyName}" />
                                 <Label Text="{Binding Location}" />
                                 <Label Text="{Binding SalaryInfo}" />
                                 <Label Text="{Binding SourcePlatform}" />
+                                <Label Text="{Binding DescriptionSnippet}"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2" />
                             </VerticalStackLayout>
                         </Border>
                     </DataTemplate>
