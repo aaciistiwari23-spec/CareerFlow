@@ -29,7 +29,7 @@ public partial class JobDetailPage : ContentPage
             lblContractTime.Text = "";
             lblCategory.Text = "";
             lblCreatedUtc.Text = "";
-            lblDescription.Text = "No description available.";
+            lblDescription.Text = "No job summary available.";
             lblJobUrl.Text = "";
             return;
         }
@@ -66,13 +66,31 @@ public partial class JobDetailPage : ContentPage
             ? "Posted: Not provided"
             : $"Posted: {_selectedJob.CreatedUtc}";
 
-        lblDescription.Text = string.IsNullOrWhiteSpace(_selectedJob.DescriptionSnippet)
-            ? "No description available"
-            : _selectedJob.DescriptionSnippet;
+        lblDescription.Text = string.IsNullOrWhiteSpace(_selectedJob.Description)
+            ? "No job summary available."
+            : _selectedJob.Description;
 
         lblJobUrl.Text = string.IsNullOrWhiteSpace(_selectedJob.JobUrl)
             ? "Not provided"
             : _selectedJob.JobUrl;
+    }
+
+    private async void BtnOpenJobUrl_Clicked(object sender, EventArgs e)
+    {
+        try
+        {
+            if (_selectedJob == null || string.IsNullOrWhiteSpace(_selectedJob.JobUrl))
+            {
+                await DisplayAlert("Unavailable", "No job URL is available for this posting.", "OK");
+                return;
+            }
+
+            await Launcher.Default.OpenAsync(_selectedJob.JobUrl);
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Open Error", ex.Message, "OK");
+        }
     }
 
     private async void BtnSaveToTracker_Clicked(object sender, EventArgs e)

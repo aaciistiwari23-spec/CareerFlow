@@ -5,108 +5,245 @@
              Title="Saved Jobs"
              BackgroundColor="{StaticResource PageBg}">
 
-    <Grid>
-        <ScrollView>
-            <VerticalStackLayout Padding="20"
-                                 Spacing="18"
-                                 MaximumWidthRequest="980"
-                                 HorizontalOptions="Center">
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="18"
+                             MaximumWidthRequest="980"
+                             HorizontalOptions="Center">
 
-                <Label Text="Saved Jobs"
-                       Style="{StaticResource PageTitleStyle}" />
+            <Label Text="Saved Jobs"
+                   Style="{StaticResource PageTitleStyle}" />
 
-                <Label Text="Review and manage jobs already saved into your tracker."
-                       Style="{StaticResource MutedTextStyle}" />
+            <Label Text="Review and manage jobs already saved into your tracker."
+                   Style="{StaticResource MutedTextStyle}" />
 
-                <Grid ColumnDefinitions="*,*"
-                      ColumnSpacing="12">
-                    <Button Grid.Column="0"
-                            Text="Add Sample Job"
-                            Style="{StaticResource SecondaryButtonStyle}"
-                            Clicked="BtnAddSampleJob_Clicked" />
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="18">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Filter Jobs"
+                           Style="{StaticResource SectionTitleStyle}" />
 
-                    <Button Grid.Column="1"
-                            Text="Add Job Manually"
-                            Style="{StaticResource PrimaryButtonStyle}"
-                            Clicked="BtnGoToManualEntry_Clicked" />
-                </Grid>
+                    <Entry x:Name="txtSearchSavedJobs"
+                           Placeholder="Search by job title or company"
+                           Style="{StaticResource EntryStyleModern}"
+                           TextChanged="FilterControls_Changed" />
 
-                <Border x:Name="emptyStateCard"
-                        BackgroundColor="{StaticResource CardBg}"
-                        Stroke="{StaticResource CardBorder}"
-                        StrokeThickness="1"
-                        StrokeShape="RoundRectangle 20"
-                        Padding="24"
-                        IsVisible="False">
-                    <VerticalStackLayout Spacing="10">
-                        <Label Text="No saved jobs yet"
-                               FontSize="22"
-                               FontAttributes="Bold"
-                               TextColor="{StaticResource TextDark}" />
+                    <Picker x:Name="pkStageFilter"
+                            Title="Filter by stage"
+                            Style="{StaticResource PickerStyleModern}"
+                            SelectedIndexChanged="FilterControls_Changed">
+                        <Picker.Items>
+                            <x:String>All</x:String>
+                            <x:String>Wishlist</x:String>
+                            <x:String>Ready to Apply</x:String>
+                            <x:String>Applied</x:String>
+                            <x:String>Follow-Up Pending</x:String>
+                            <x:String>Interview Scheduled</x:String>
+                            <x:String>Interview Completed</x:String>
+                            <x:String>Offer Received</x:String>
+                            <x:String>Rejected</x:String>
+                            <x:String>Onboarding</x:String>
+                            <x:String>Archived</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+            </Border>
 
-                        <Label Text="Search jobs from the API or add a job manually to start building your tracker."
-                               Style="{StaticResource MutedTextStyle}"
-                               LineBreakMode="WordWrap" />
-                    </VerticalStackLayout>
-                </Border>
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="12">
+                <Button Grid.Column="0"
+                        Text="Add Sample Job"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Clicked="BtnAddSampleJob_Clicked" />
 
-                <CollectionView x:Name="cvSavedJobs"
-                                SelectionMode="Single"
-                                SelectionChanged="CvSavedJobs_SelectionChanged">
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <Border BackgroundColor="{StaticResource CardBg}"
-                                    Stroke="{StaticResource CardBorder}"
-                                    StrokeThickness="1"
-                                    StrokeShape="RoundRectangle 18"
-                                    Padding="16"
-                                    Margin="0,0,0,12">
-                                <VerticalStackLayout Spacing="8">
+                <Button Grid.Column="1"
+                        Text="Add Job Manually"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Clicked="BtnGoToManualEntry_Clicked" />
+            </Grid>
 
-                                    <Label Text="{Binding JobTitle}"
-                                           FontSize="19"
-                                           FontAttributes="Bold"
-                                           TextColor="{StaticResource TextDark}" />
+            <Border x:Name="emptyStateCard"
+                    BackgroundColor="{StaticResource CardBg}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="24"
+                    IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="No saved jobs found"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextDark}" />
 
-                                    <Label Text="{Binding CompanyName}"
-                                           FontSize="15"
-                                           FontAttributes="Bold"
-                                           TextColor="{StaticResource PrimaryBlueDark}" />
+                    <Label Text="Adjust your filters or add a job manually."
+                           Style="{StaticResource MutedTextStyle}"
+                           LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Border>
 
-                                    <Grid ColumnDefinitions="*,*"
-                                          ColumnSpacing="12">
-                                        <Label Grid.Column="0"
-                                               Text="{Binding Location}"
-                                               Style="{StaticResource MutedTextStyle}" />
-                                        <Label Grid.Column="1"
-                                               Text="{Binding Stage}"
-                                               Style="{StaticResource MutedTextStyle}" />
-                                    </Grid>
+            <CollectionView x:Name="cvSavedJobs"
+                            SelectionMode="Single"
+                            SelectionChanged="CvSavedJobs_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="{StaticResource CardBg}"
+                                Stroke="{StaticResource CardBorder}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="16"
+                                Margin="0,0,0,12">
 
-                                    <Grid ColumnDefinitions="*,*"
-                                          ColumnSpacing="12">
-                                        <Label Grid.Column="0"
-                                               Text="{Binding SalaryInfo}"
-                                               Style="{StaticResource MutedTextStyle}" />
-                                        <Label Grid.Column="1"
-                                               Text="{Binding SourcePlatform}"
-                                               Style="{StaticResource MutedTextStyle}" />
-                                    </Grid>
+                            <VerticalStackLayout Spacing="10">
 
-                                    <Label Text="{Binding CategoryLabel}"
+                                <!-- Title -->
+                                <Label Text="{Binding JobTitle}"
+                                       FontSize="19"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextDark}" />
+
+                                <Label Text="{Binding CompanyName}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource PrimaryBlueDark}" />
+
+                                <Label Text="{Binding Location}"
+                                       Style="{StaticResource MutedTextStyle}" />
+
+                                <!-- Stage badge -->
+                                <Border Padding="10,6"
+                                        HorizontalOptions="Start"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 16">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Stage}" Value="Wishlist">
+                                            <Setter Property="BackgroundColor" Value="#E0E7FF" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Stage}" Value="Ready to Apply">
+                                            <Setter Property="BackgroundColor" Value="#DBEAFE" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Stage}" Value="Applied">
+                                            <Setter Property="BackgroundColor" Value="#DCFCE7" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Stage}" Value="Follow-Up Pending">
+                                            <Setter Property="BackgroundColor" Value="#FEF3C7" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Stage}" Value="Interview Scheduled">
+                                            <Setter Property="BackgroundColor" Value="#FCE7F3" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Stage}" Value="Interview Completed">
+                                            <Setter Property="BackgroundColor" Value="#EDE9FE" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Stage}" Value="Offer Received">
+                                            <Setter Property="BackgroundColor" Value="#D1FAE5" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Stage}" Value="Rejected">
+                                            <Setter Property="BackgroundColor" Value="#FEE2E2" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Stage}" Value="Onboarding">
+                                            <Setter Property="BackgroundColor" Value="#CCFBF1" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Stage}" Value="Archived">
+                                            <Setter Property="BackgroundColor" Value="#E5E7EB" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+
+                                    <Label Text="{Binding Stage}"
+                                           FontSize="13"
+                                           FontAttributes="Bold">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Stage}" Value="Wishlist">
+                                                <Setter Property="TextColor" Value="#3730A3" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Stage}" Value="Ready to Apply">
+                                                <Setter Property="TextColor" Value="#1D4ED8" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Stage}" Value="Applied">
+                                                <Setter Property="TextColor" Value="#166534" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Stage}" Value="Follow-Up Pending">
+                                                <Setter Property="TextColor" Value="#92400E" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Stage}" Value="Interview Scheduled">
+                                                <Setter Property="TextColor" Value="#9D174D" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Stage}" Value="Interview Completed">
+                                                <Setter Property="TextColor" Value="#5B21B6" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Stage}" Value="Offer Received">
+                                                <Setter Property="TextColor" Value="#065F46" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Stage}" Value="Rejected">
+                                                <Setter Property="TextColor" Value="#991B1B" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Stage}" Value="Onboarding">
+                                                <Setter Property="TextColor" Value="#115E59" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Stage}" Value="Archived">
+                                                <Setter Property="TextColor" Value="#374151" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Border>
+
+                                <!-- Meta -->
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="12">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding SalaryInfo, StringFormat='Salary: {0}'}"
                                            Style="{StaticResource MutedTextStyle}" />
+                                    <Label Grid.Column="1"
+                                           Text="{Binding LastUpdated, StringFormat='Updated: {0:yyyy-MM-dd}'}"
+                                           Style="{StaticResource MutedTextStyle}" />
+                                </Grid>
 
-                                    <Label Text="{Binding Description}"
-                                           Style="{StaticResource MutedTextStyle}"
-                                           LineBreakMode="TailTruncation"
-                                           MaxLines="3" />
-                                </VerticalStackLayout>
-                            </Border>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
+                                <!-- Reminder -->
+                                <Border Padding="10,8"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 14"
+                                        BackgroundColor="#F8FAFC">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="Reminder"
+                                               FontSize="12"
+                                               FontAttributes="Bold"
+                                               TextColor="#475569" />
 
-            </VerticalStackLayout>
-        </ScrollView>
-    </Grid>
+                                        <Label Style="{StaticResource MutedTextStyle}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label"
+                                                             Binding="{Binding ReminderDate}"
+                                                             Value="{x:Null}">
+                                                    <Setter Property="Text" Value="No reminder set" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                            <Label.Text>
+                                                <Binding Path="ReminderDate"
+                                                         StringFormat="Reminder date: {0:yyyy-MM-dd}" />
+                                            </Label.Text>
+                                        </Label>
+
+                                        <Label Text="{Binding ReminderNote}"
+                                               Style="{StaticResource MutedTextStyle}"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="2" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Label Text="{Binding CategoryLabel}"
+                                       Style="{StaticResource MutedTextStyle}" />
+
+                                <Label Text="{Binding Description}"
+                                       Style="{StaticResource MutedTextStyle}"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

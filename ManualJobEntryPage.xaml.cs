@@ -41,6 +41,13 @@ public partial class ManualJobEntryPage : ContentPage
                 return;
             }
 
+            if (!string.IsNullOrWhiteSpace(jobUrl) &&
+                !Uri.TryCreate(jobUrl, UriKind.Absolute, out _))
+            {
+                await DisplayAlert("Validation", "Job URL must be a valid absolute URL.", "OK");
+                return;
+            }
+
             JobApplication newJob = new()
             {
                 JobTitle = jobTitle,
@@ -51,6 +58,11 @@ public partial class ManualJobEntryPage : ContentPage
                 Notes = notes,
                 Stage = stage
             };
+
+            if (stage == "Applied")
+            {
+                newJob.DateApplied = DateTime.Now;
+            }
 
             await App.JobApplicationRepo.AddAsync(newJob);
 

@@ -14,7 +14,7 @@ namespace CareerFlow.Utilities
                 CompanyName = dto.CompanyName,
                 Location = dto.Location,
                 JobUrl = dto.JobUrl,
-                Description = dto.DescriptionSnippet,
+                Description = dto.Description,
                 SalaryInfo = dto.SalaryInfo,
                 CategoryLabel = dto.CategoryLabel,
                 CategoryTag = dto.CategoryTag,

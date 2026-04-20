@@ -89,7 +89,7 @@ namespace CareerFlow.Services
                 CompanyName = job.Company?.DisplayName ?? "Unknown company",
                 Location = job.Location?.DisplayName ?? "Unknown location",
                 JobUrl = job.RedirectUrl ?? "",
-                DescriptionSnippet = job.Description ?? "",
+                Description = job.Description ?? "",
                 SalaryInfo = BuildSalaryText(job.SalaryMin, job.SalaryMax),
                 SourcePlatform = "Adzuna",
                 CategoryLabel = job.Category?.Label ?? "",

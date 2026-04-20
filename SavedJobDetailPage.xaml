@@ -14,70 +14,213 @@
             <Label Text="Saved Job Details"
                    Style="{StaticResource PageTitleStyle}" />
 
+            <Label Text="Review and manage your saved application record."
+                   Style="{StaticResource MutedTextStyle}" />
+
+            <!-- Stage + reminder summary -->
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="18">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Status Overview"
+                           Style="{StaticResource SectionTitleStyle}" />
+
+                    <Border x:Name="brdStageBadge"
+                            Padding="12,8"
+                            HorizontalOptions="Start"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 16"
+                            BackgroundColor="#E0E7FF">
+                        <Label x:Name="lblStageBadge"
+                               Text="Wishlist"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#3730A3" />
+                    </Border>
+
+                    <Border x:Name="brdReminderSummary"
+                            Padding="14,12"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 16"
+                            BackgroundColor="#F8FAFC">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Reminder"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="#475569" />
+                            <Label x:Name="lblReminderDateSummary"
+                                   Text="No reminder set"
+                                   Style="{StaticResource MutedTextStyle}" />
+                            <Label x:Name="lblReminderNoteSummary"
+                                   Text=""
+                                   Style="{StaticResource MutedTextStyle}"
+                                   LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Basic info -->
             <Border BackgroundColor="{StaticResource CardBg}"
                     Stroke="{StaticResource CardBorder}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 20"
                     Padding="20">
-
                 <VerticalStackLayout Spacing="14">
 
-                    <Label x:Name="lblJobTitle"
-                           FontSize="26"
-                           FontAttributes="Bold"
-                           TextColor="{StaticResource TextDark}" />
-
-                    <Label x:Name="lblCompanyName"
-                           FontSize="18"
-                           FontAttributes="Bold"
-                           TextColor="{StaticResource PrimaryBlueDark}" />
-
-                    <Label x:Name="lblLocation"
-                           Style="{StaticResource MutedTextStyle}" />
-
-                    <Label x:Name="lblStage"
-                           Style="{StaticResource MutedTextStyle}" />
-
-                    <Label x:Name="lblSalaryInfo"
-                           Style="{StaticResource MutedTextStyle}" />
-
-                    <Label x:Name="lblSourcePlatform"
-                           Style="{StaticResource MutedTextStyle}" />
-
-                    <Label x:Name="lblCategory"
-                           Style="{StaticResource MutedTextStyle}" />
-
-                    <Label x:Name="lblContractType"
-                           Style="{StaticResource MutedTextStyle}" />
-
-                    <Label x:Name="lblContractTime"
-                           Style="{StaticResource MutedTextStyle}" />
-
-                    <Label x:Name="lblCreatedUtc"
-                           Style="{StaticResource MutedTextStyle}" />
-
-                    <Label Text="Job URL"
+                    <Label Text="Basic Job Info"
                            Style="{StaticResource SectionTitleStyle}" />
-                    <Label x:Name="lblJobUrl"
-                           FontSize="14"
-                           TextColor="{StaticResource PrimaryBlueDark}"
-                           LineBreakMode="CharacterWrap" />
 
-                    <Label Text="Description"
-                           Style="{StaticResource SectionTitleStyle}" />
-                    <Label x:Name="lblDescription"
-                           FontSize="14"
-                           TextColor="{StaticResource TextMuted}"
-                           LineBreakMode="WordWrap" />
+                    <Label Text="Job Title" Style="{StaticResource MutedTextStyle}" />
+                    <Entry x:Name="txtJobTitle"
+                           Style="{StaticResource EntryStyleModern}" />
 
-                    <Label Text="Notes"
-                           Style="{StaticResource SectionTitleStyle}" />
-                    <Label x:Name="lblNotes"
-                           FontSize="14"
-                           TextColor="{StaticResource TextMuted}"
-                           LineBreakMode="WordWrap" />
+                    <Label Text="Company Name" Style="{StaticResource MutedTextStyle}" />
+                    <Entry x:Name="txtCompanyName"
+                           Style="{StaticResource EntryStyleModern}" />
+
+                    <Label Text="Location" Style="{StaticResource MutedTextStyle}" />
+                    <Entry x:Name="txtLocation"
+                           Style="{StaticResource EntryStyleModern}" />
+
+                    <Label Text="Salary Info" Style="{StaticResource MutedTextStyle}" />
+                    <Entry x:Name="txtSalaryInfo"
+                           Style="{StaticResource EntryStyleModern}" />
+
+                    <Label Text="Application Stage" Style="{StaticResource MutedTextStyle}" />
+                    <Picker x:Name="pkStage"
+                            Title="Select stage"
+                            Style="{StaticResource PickerStyleModern}"
+                            SelectedIndexChanged="PkStage_SelectedIndexChanged" />
+
+                    <Label Text="Job URL" Style="{StaticResource MutedTextStyle}" />
+                    <Entry x:Name="txtJobUrl"
+                           Style="{StaticResource EntryStyleModern}" />
+
+                    <Label Text="Description" Style="{StaticResource MutedTextStyle}" />
+                    <Editor x:Name="txtDescription"
+                            HeightRequest="140"
+                            Style="{StaticResource EditorStyleModern}" />
+
+                    <Label Text="General Notes" Style="{StaticResource MutedTextStyle}" />
+                    <Editor x:Name="txtNotes"
+                            HeightRequest="120"
+                            Style="{StaticResource EditorStyleModern}" />
                 </VerticalStackLayout>
             </Border>
+
+            <!-- Reminder -->
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Reminder"
+                           Style="{StaticResource SectionTitleStyle}" />
+
+                    <Label Text="Reminder Date" Style="{StaticResource MutedTextStyle}" />
+                    <DatePicker x:Name="dpReminderDate"
+                                DateSelected="ReminderControls_Changed" />
+
+                    <Label Text="Reminder Note" Style="{StaticResource MutedTextStyle}" />
+                    <Editor x:Name="txtReminderNote"
+                            HeightRequest="100"
+                            Style="{StaticResource EditorStyleModern}"
+                            TextChanged="ReminderControls_Changed" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Interview -->
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Interview"
+                           Style="{StaticResource SectionTitleStyle}" />
+
+                    <Label Text="Interview Notes" Style="{StaticResource MutedTextStyle}" />
+                    <Editor x:Name="txtInterviewNotes"
+                            HeightRequest="120"
+                            Style="{StaticResource EditorStyleModern}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Portal details -->
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Portal Details"
+                           Style="{StaticResource SectionTitleStyle}" />
+
+                    <Label Text="Portal Name" Style="{StaticResource MutedTextStyle}" />
+                    <Entry x:Name="txtPortalName"
+                           Placeholder="Example: Workday"
+                           Style="{StaticResource EntryStyleModern}" />
+
+                    <Label Text="Portal Username or Email" Style="{StaticResource MutedTextStyle}" />
+                    <Entry x:Name="txtPortalUsernameOrEmail"
+                           Style="{StaticResource EntryStyleModern}" />
+
+                    <Label Text="Portal URL" Style="{StaticResource MutedTextStyle}" />
+                    <Entry x:Name="txtPortalUrl"
+                           Style="{StaticResource EntryStyleModern}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Resume -->
+            <Border BackgroundColor="{StaticResource CardBg}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Resume Info"
+                           Style="{StaticResource SectionTitleStyle}" />
+
+                    <Label Text="Resume Display Name" Style="{StaticResource MutedTextStyle}" />
+                    <Entry x:Name="txtResumeDisplayName"
+                           Placeholder="Example: Software Developer Resume v2"
+                           Style="{StaticResource EntryStyleModern}" />
+
+                    <Label Text="Resume File Name" Style="{StaticResource MutedTextStyle}" />
+                    <Entry x:Name="txtResumeFileName"
+                           Placeholder="Example: resume_v2.pdf"
+                           Style="{StaticResource EntryStyleModern}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="12"
+                  Margin="0,4,0,12">
+                <Button Grid.Column="0"
+                        Text="Save Changes"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Clicked="BtnSaveChanges_Clicked" />
+
+                <Button Grid.Column="1"
+                        Text="Delete Job"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Clicked="BtnDeleteJob_Clicked" />
+            </Grid>
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

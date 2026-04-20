@@ -145,7 +145,7 @@
                                 <Label Text="{Binding CategoryLabel}"
                                        Style="{StaticResource MutedTextStyle}" />
 
-                                <Label Text="{Binding DescriptionSnippet}"
+                                <Label Text="{Binding Description}"
                                        Style="{StaticResource MutedTextStyle}"
                                        LineBreakMode="TailTruncation"
                                        MaxLines="3" />

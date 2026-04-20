@@ -4,9 +4,12 @@ namespace CareerFlow;
 
 public partial class SavedJobsPage : ContentPage
 {
+    private List<JobApplication> _allJobs = new();
+
     public SavedJobsPage()
     {
         InitializeComponent();
+        pkStageFilter.SelectedIndex = 0;
     }
 
     protected async override void OnAppearing()
@@ -19,16 +22,44 @@ public partial class SavedJobsPage : ContentPage
     {
         try
         {
-            List<JobApplication> jobs = await App.JobApplicationRepo.GetAllAsync();
-
-            cvSavedJobs.ItemsSource = jobs;
-            emptyStateCard.IsVisible = jobs.Count == 0;
-            cvSavedJobs.IsVisible = jobs.Count > 0;
+            _allJobs = await App.JobApplicationRepo.GetAllAsync();
+            ApplyFilters();
         }
         catch (Exception ex)
         {
             await DisplayAlert("Error Loading Jobs", ex.Message, "OK");
         }
+    }
+
+    private void ApplyFilters()
+    {
+        string searchText = txtSearchSavedJobs.Text?.Trim().ToLower() ?? "";
+        string selectedStage = pkStageFilter.SelectedItem?.ToString() ?? "All";
+
+        IEnumerable<JobApplication> filtered = _allJobs;
+
+        if (!string.IsNullOrWhiteSpace(searchText))
+        {
+            filtered = filtered.Where(j =>
+                (j.JobTitle?.ToLower().Contains(searchText) ?? false) ||
+                (j.CompanyName?.ToLower().Contains(searchText) ?? false));
+        }
+
+        if (selectedStage != "All")
+        {
+            filtered = filtered.Where(j => j.Stage == selectedStage);
+        }
+
+        List<JobApplication> result = filtered.ToList();
+
+        cvSavedJobs.ItemsSource = result;
+        emptyStateCard.IsVisible = result.Count == 0;
+        cvSavedJobs.IsVisible = result.Count > 0;
+    }
+
+    private void FilterControls_Changed(object? sender, EventArgs e)
+    {
+        ApplyFilters();
     }
 
     private async void BtnAddSampleJob_Clicked(object sender, EventArgs e)
@@ -40,11 +71,13 @@ public partial class SavedJobsPage : ContentPage
                 JobTitle = "Help Desk Technician",
                 CompanyName = "NorthStar Systems",
                 Location = "Hamilton, ON",
-                Stage = "Wishlist",
+                Stage = "Follow-Up Pending",
                 SalaryInfo = "55000 - 65000",
                 SourcePlatform = "Manual Test",
                 CategoryLabel = "IT Jobs",
                 Description = "Sample saved job used for testing the tracker list.",
+                ReminderDate = DateTime.Today.AddDays(3),
+                ReminderNote = "Follow up on application status by email.",
                 Notes = "Added during testing."
             };
 

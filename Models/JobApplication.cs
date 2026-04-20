@@ -28,8 +28,21 @@ namespace CareerFlow.Models
         public string Notes { get; set; } = string.Empty;
         public string Stage { get; set; } = "Wishlist";
 
+        public string InterviewNotes { get; set; } = string.Empty;
+
+        public string PortalName { get; set; } = string.Empty;
+        public string PortalUsernameOrEmail { get; set; } = string.Empty;
+        public string PortalUrl { get; set; } = string.Empty;
+
+        public string ResumeDisplayName { get; set; } = string.Empty;
+        public string ResumeFileName { get; set; } = string.Empty;
+
+        public string ReminderNote { get; set; } = string.Empty;
+
         public DateTime DateSaved { get; set; } = DateTime.Now;
         public DateTime? DateApplied { get; set; }
+        public DateTime? ReminderDate { get; set; }
+        public DateTime? LastUpdated { get; set; }
 
         public bool IsFavorite { get; set; }
 

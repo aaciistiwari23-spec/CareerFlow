@@ -14,29 +14,64 @@
             <Label Text="Reminders"
                    Style="{StaticResource PageTitleStyle}" />
 
-            <Label Text="Manage follow-ups and keep your job search organized."
+            <Label Text="Review upcoming follow-ups and job search actions."
                    Style="{StaticResource MutedTextStyle}" />
 
-            <Border BackgroundColor="{StaticResource CardBg}"
+            <Border x:Name="emptyStateCard"
+                    BackgroundColor="{StaticResource CardBg}"
                     Stroke="{StaticResource CardBorder}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 20"
-                    Padding="24">
+                    Padding="24"
+                    IsVisible="False">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="No reminders added yet"
+                    <Label Text="No reminders yet"
                            FontSize="22"
                            FontAttributes="Bold"
                            TextColor="{StaticResource TextDark}" />
 
-                    <Label Text="This section will store follow-up reminders and upcoming job search actions."
+                    <Label Text="Add a reminder date and reminder note in a saved job to see it here."
                            Style="{StaticResource MutedTextStyle}"
                            LineBreakMode="WordWrap" />
-
-                    <Button Text="Go to Saved Jobs"
-                            Style="{StaticResource PrimaryButtonStyle}"
-                            Clicked="BtnGoToSavedJobs_Clicked" />
                 </VerticalStackLayout>
             </Border>
+
+            <CollectionView x:Name="cvReminders"
+                            SelectionMode="Single"
+                            SelectionChanged="CvReminders_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="{StaticResource CardBg}"
+                                Stroke="{StaticResource CardBorder}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="16"
+                                Margin="0,0,0,12">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding JobTitle}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextDark}" />
+
+                                <Label Text="{Binding CompanyName}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource PrimaryBlueDark}" />
+
+                                <Label Text="{Binding Stage}"
+                                       Style="{StaticResource MutedTextStyle}" />
+
+                                <Label Text="{Binding ReminderDate, StringFormat='Reminder: {0:yyyy-MM-dd}'}"
+                                       Style="{StaticResource MutedTextStyle}" />
+
+                                <Label Text="{Binding ReminderNote}"
+                                       Style="{StaticResource MutedTextStyle}"
+                                       LineBreakMode="WordWrap" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
